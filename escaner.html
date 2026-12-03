@@ -359,23 +359,55 @@
     text-align: center;
   }
 
-  .resultado-precio {
+    .precio-lista {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 24px;
+  }
+
+  .precio-lista-label {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+
+  .precio-lista-valor {
     font-family: 'Jost', sans-serif;
-    font-size: 64px;
+    font-size: 30px;
+    font-weight: 400;
+    color: var(--gris);
+  }
+
+  .precio-efectivo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 280px;
+    padding: 22px 28px;
+    background: white;
+    border: 1px solid var(--oro-claro);
+    margin-bottom: 28px;
+  }
+
+  .precio-efectivo-badge {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--oro);
+  }
+
+  .precio-efectivo-valor {
+    font-family: 'Jost', sans-serif;
+    font-size: 60px;
     font-weight: 500;
     color: var(--carbon);
     line-height: 1;
-    margin-bottom: 6px;
-    text-align: center;
-  }
-
-  .resultado-precio-label {
-    font-size: 10px;
-    letter-spacing: 0.22em;
-    color: var(--gris);
-    text-transform: uppercase;
-    margin-bottom: 40px;
-    text-align: center;
   }
 
   .resultado-divider {
@@ -511,8 +543,14 @@
       <div class="resultado-sku" id="resultado-sku">SKU · —</div>
       <div class="ornamento-resultado"><div class="ornamento-resultado-diamante"></div></div>
       <div class="resultado-nombre" id="resultado-nombre">—</div>
-      <div class="resultado-precio" id="resultado-precio">—</div>
-      <div class="resultado-precio-label">Precio al público</div>
+            <div class="precio-lista">
+        <span class="precio-lista-label">Precio de lista</span>
+        <span class="precio-lista-valor" id="resultado-precio">—</span>
+      </div>
+      <div class="precio-efectivo">
+        <span class="precio-efectivo-badge">30% OFF · Efectivo</span>
+        <span class="precio-efectivo-valor" id="resultado-efectivo">—</span>
+      </div>
       <div class="resultado-divider"></div>
       <button class="btn-nuevo" onclick="nuevoScan()">Escanear otra pieza</button>
     </div>
@@ -607,7 +645,11 @@ function procesarScan(sku) {
 
     document.getElementById('resultado-sku').textContent    = 'SKU · ' + sku;
     document.getElementById('resultado-nombre').textContent = producto.nombre;
-    document.getElementById('resultado-precio').textContent = '$' + Number(producto.precio).toLocaleString('es-AR');
+    const lista    = Number(producto.precio);
+    const efectivo = Math.round(lista * 0.70);
+    const fmt      = n => '$' + n.toLocaleString('es-AR');
+    document.getElementById('resultado-precio').textContent   = fmt(lista);
+    document.getElementById('resultado-efectivo').textContent = fmt(efectivo);
     overlay.classList.add('visible');
   } else {
     errorMsg.classList.add('visible');
