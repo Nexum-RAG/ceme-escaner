@@ -6,7 +6,7 @@
 <title>CEME Accesorios · Consulta de precio</title>
 <script src="/zxing.js"></script>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600;700&display=swap');
 
   :root {
     --oro:      #C9A84C;
@@ -370,58 +370,54 @@
     text-align: center;
   }
 
-    .precio-lista {
+      .precios {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    margin-bottom: 24px;
+    gap: 12px;
+    width: 100%;
+    max-width: 340px;
+    margin-bottom: 28px;
   }
 
-  .precio-lista-label {
-    font-size: 10px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--gris);
-  }
-
-  .precio-lista-valor {
-    font-family: 'Jost', sans-serif;
-    font-size: 30px;
-    font-weight: 400;
-    color: var(--gris);
-  }
-
-  .precio-efectivo {
+  .precio-box {
+    flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 10px;
-    width: 100%;
-    max-width: 280px;
-    padding: 22px 28px;
-    background: white;
-    border: 1px solid var(--oro-claro);
-    margin-bottom: 28px;
+    padding: 18px 8px;
     border-radius: 16px;
+    background: white;
     box-shadow: 0 10px 28px rgba(28,26,24,0.10);
   }
 
-  .precio-efectivo-badge {
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.22em;
+  .precio-box-label {
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--oro);
+    text-align: center;
+    color: var(--gris);
   }
 
-  .precio-efectivo-valor {
+  .precio-box-valor {
     font-family: 'Jost', sans-serif;
-    font-size: 60px;
-    font-weight: 500;
-    color: var(--carbon);
+    font-size: clamp(22px, 7.2vw, 32px);
+    font-weight: 700;
     line-height: 1;
+    white-space: nowrap;
+    color: var(--carbon);
   }
+
+  .precio-box-lista { border: 1px solid rgba(28,26,24,0.12); }
+
+  .precio-box-efectivo {
+    background: #EEF7F0;
+    border: 1.5px solid #8CC9A0;
+    box-shadow: 0 10px 28px rgba(46,125,79,0.22);
+  }
+  .precio-box-efectivo .precio-box-label { color: #2E7D4F; }
+  .precio-box-efectivo .precio-box-valor { color: #1F6B3E; }
 
   .resultado-divider {
     height: 1px;
@@ -558,13 +554,15 @@
       <div class="resultado-sku" id="resultado-sku">SKU · —</div>
       <div class="ornamento-resultado"><div class="ornamento-resultado-diamante"></div></div>
       <div class="resultado-nombre" id="resultado-nombre">—</div>
-            <div class="precio-lista">
-        <span class="precio-lista-label">Precio de lista</span>
-        <span class="precio-lista-valor" id="resultado-precio">—</span>
-      </div>
-      <div class="precio-efectivo">
-        <span class="precio-efectivo-badge">30% OFF · Efectivo</span>
-        <span class="precio-efectivo-valor" id="resultado-efectivo">—</span>
+            <div class="precios">
+        <div class="precio-box precio-box-lista">
+          <span class="precio-box-label">Precio de lista</span>
+          <span class="precio-box-valor" id="resultado-precio">—</span>
+        </div>
+        <div class="precio-box precio-box-efectivo">
+          <span class="precio-box-label">30% OFF · Efectivo</span>
+          <span class="precio-box-valor" id="resultado-efectivo">—</span>
+        </div>
       </div>
       <div class="resultado-divider"></div>
       <button class="btn-nuevo" onclick="nuevoScan()">Escanear otra pieza</button>
