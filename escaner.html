@@ -21,7 +21,7 @@
 
   html, body {
     height: 100%;
-    background: var(--fondo);
+    background: linear-gradient(180deg, #FBF9F5 0%, #F1EDE5 100%) fixed;
     font-family: 'Jost', sans-serif;
     color: var(--carbon);
     overflow-x: hidden;
@@ -88,7 +88,7 @@
     text-align: center;
     margin-bottom: 36px;
   }
-
+  .bienvenida h1 em { color: var(--oro); font-style: italic; }
   .bienvenida h1 {
     font-family: 'Cormorant Garamond', serif;
     font-size: 40px;
@@ -108,53 +108,62 @@
   }
 
   /* BOTÓN */
-  .btn-escanear {
+    .btn-escanear {
     width: 100%;
-    max-width: 300px;
-    padding: 17px 24px;
+    max-width: 320px;
+    padding: 20px 24px;
     background: var(--carbon);
     color: var(--oro-claro);
     border: none;
+    border-radius: 14px;
     font-family: 'Jost', sans-serif;
-    font-size: 11px;
-    font-weight: 400;
+    font-size: 12px;
+    font-weight: 500;
     letter-spacing: 0.28em;
     text-transform: uppercase;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    transition: background 0.2s;
-    margin-bottom: 28px;
+    gap: 12px;
+    box-shadow: 0 12px 28px rgba(28,26,24,0.28);
+    transition: background 0.2s, transform 0.15s;
+    margin-bottom: 32px;
   }
 
   .btn-escanear:active { background: #2e2b28; }
+  .btn-escanear:active { transform: scale(0.98); }
   .btn-escanear svg { width: 17px; height: 17px; opacity: 0.75; }
 
   /* CARDS DE BENEFICIOS */
-  .beneficios {
+    .beneficios {
     width: 100%;
     max-width: 340px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 12px;
   }
 
   .beneficio-card {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
     background: white;
-    border: 1px solid rgba(201,168,76,0.2);
-    padding: 11px 14px;
-    border-radius: 2px;
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: 0 8px 24px rgba(28,26,24,0.08), 0 1px 3px rgba(28,26,24,0.06);
+  }
+
+  .beneficio-card:first-child {
+    border-color: var(--oro);
+    box-shadow: 0 10px 28px rgba(201,168,76,0.30), 0 1px 3px rgba(28,26,24,0.06);
   }
 
   .beneficio-icon {
-    width: 28px;
-    height: 28px;
-    background: rgba(201,168,76,0.1);
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, #F6ECCD, #E8D5A3);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -163,37 +172,39 @@
   }
 
   .beneficio-icon svg {
-    width: 14px;
-    height: 14px;
-    stroke: var(--oro);
+    width: 19px;
+    height: 19px;
+    stroke: #8A6D1F;
   }
 
-  .beneficio-texto {
-    flex: 1;
-  }
+  .beneficio-texto { flex: 1; }
 
   .beneficio-titulo {
-    font-size: 11.5px;
+    font-size: 13px;
     font-weight: 500;
     color: var(--carbon);
     letter-spacing: 0.02em;
-    line-height: 1.2;
+    line-height: 1.25;
   }
 
   .beneficio-desc {
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 300;
     color: var(--gris);
-    letter-spacing: 0.01em;
-    margin-top: 1px;
+    margin-top: 2px;
+    line-height: 1.35;
   }
 
   .beneficio-badge {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 600;
-    color: var(--oro);
+    color: #8A6D1F;
+    background: rgba(201,168,76,0.16);
+    padding: 6px 12px;
+    border-radius: 999px;
     line-height: 1;
+    white-space: nowrap;
   }
 
   /* FOOTER */
@@ -392,6 +403,8 @@
     background: white;
     border: 1px solid var(--oro-claro);
     margin-bottom: 28px;
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(28,26,24,0.10);
   }
 
   .precio-efectivo-badge {
@@ -431,6 +444,8 @@
     text-transform: uppercase;
     cursor: pointer;
     transition: background 0.2s;
+    border-radius: 14px;
+    box-shadow: 0 10px 24px rgba(28,26,24,0.25);
   }
 
   .btn-nuevo:active { background: #2e2b28; }
@@ -469,7 +484,7 @@
   <div class="ornamento"><div class="ornamento-diamante"></div></div>
 
   <div class="bienvenida">
-    <h1>Consultá el precio<br>de cualquier pieza</h1>
+    <h1>Consultá el <em>precio</em><br>de cualquier pieza</h1>
     <p>Escaneá el código de barras de la etiqueta<br>y te mostramos el precio al instante.</p>
   </div>
 
